@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Image Gallery</title>
+    <style>
+        /* CSS styles are embedded here for simplicity. */
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --background-color: #ecf0f1;
+            --text-color: #333;
+            --border-radius: 8px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .filter-buttons {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-buttons button {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        .filter-buttons button:hover,
+        .filter-buttons button.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            cursor: pointer;
+            transition: transform var(--transition-speed);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+        }
+
+        .gallery-item:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.5s linear;
+        }
+
+        .lightbox.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: var(--border-radius);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+
+        .lightbox-nav button {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 24px;
+            border-radius: 50%;
+            transition: background-color var(--transition-speed);
+        }
+
+        .lightbox-nav button:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .lightbox .close:hover {
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Responsive Image Gallery 📸</h1>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="city">City</button>
+            <button class="filter-btn" data-filter="abstract">Abstract</button>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item" data-category="nature">
+                <img src="https://picsum.photos/id/1015/400/300" alt="A scenic view of mountains">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="https://picsum.photos/id/1016/400/300" alt="A busy city street at night">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item" data-category="abstract">
+                <img src="https://picsum.photos/id/1018/400/300" alt="An abstract colorful pattern">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item" data-category="nature">
+                <img src="https://picsum.photos/id/1019/400/300" alt="A forest with sunlight streaming through the trees">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="https://picsum.photos/id/1020/400/300" alt="A skyline view of a city">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item" data-category="abstract">
+                <img src="https://picsum.photos/id/1022/400/300" alt="Another abstract colorful pattern">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item" data-category="nature">
+                <img src="https://picsum.photos/id/1023/400/300" alt="A calm lake surrounded by mountains">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item" data-category="city">
+                <img src="https://picsum.photos/id/1024/400/300" alt="A bridge over a river in a city">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item" data-category="abstract">
+                <img src="https://picsum.photos/id/1025/400/300" alt="An artistic close-up of a texture">
+                <div class="image-overlay"><span>View</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="Lightbox Image">
+        </div>
+        <div class="lightbox-nav">
+            <button id="prev-btn">&lt;</button>
+            <button id="next-btn">&gt;</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript is embedded here for functionality.
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const closeBtn = document.querySelector('.close');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            let currentIndex = 0;
+            let currentGallery = Array.from(galleryItems);
+
+            const openLightbox = (index) => {
+                lightbox.classList.add('show');
+                currentIndex = index;
+                updateImage();
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('show');
+            };
+
+            const updateImage = () => {
+                if (currentGallery.length > 0) {
+                    const imageUrl = currentGallery[currentIndex].querySelector('img').src;
+                    lightboxImage.src = imageUrl;
+                }
+            };
+
+            const showNext = () => {
+                currentIndex = (currentIndex + 1) % currentGallery.length;
+                updateImage();
+            };
+
+            const showPrev = () => {
+                currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
+                updateImage();
+            };
+
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    openLightbox(currentGallery.indexOf(item));
+                });
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+            nextBtn.addEventListener('click', showNext);
+            prevBtn.addEventListener('click', showPrev);
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target.classList.contains('lightbox')) {
+                    closeLightbox();
+                }
+            });
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.dataset.filter;
+
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    currentGallery = [];
+                    galleryItems.forEach(item => {
+                        const category = item.dataset.category;
+                        if (filter === 'all' || category === filter) {
+                            item.style.display = 'block';
+                            currentGallery.push(item);
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
